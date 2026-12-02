@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Plan 2027</title>
+<style>
+:root{color-scheme:dark;--bg:#000;--s1:#151518;--s2:#212126;--tx:#f2f2f4;--mu:#8e8e96;--ac:#4c9bff;--no:#ff6b6b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100%;background:var(--bg);color:var(--tx);font:16px/1.4 "Samsung One UI","Segoe UI",Roboto,system-ui,sans-serif;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+main{max-width:560px;margin:0 auto;padding:64px 16px 60px}
+h1{font-size:40px;font-weight:600;margin:12px 4px 4px;letter-spacing:-.5px}
+.sub{color:var(--mu);margin:0 4px 16px}
+.bar{height:6px;background:var(--s2);border-radius:3px;margin:0 4px 18px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ac);border-radius:3px;transition:width .3s}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;color:var(--mu);font-size:13px;margin:0 4px 18px}
+.legend span{display:flex;align-items:center;gap:5px}
+details{background:var(--s1);border-radius:26px;margin-bottom:12px;overflow:hidden}
+summary{list-style:none;display:flex;align-items:center;gap:10px;padding:16px 18px;font-weight:600;cursor:pointer}
+summary::-webkit-details-marker{display:none}
+summary .dot{width:10px;height:10px;border-radius:50%;flex:none}
+summary .n{margin-left:auto;color:var(--mu);font-weight:400;font-size:14px}
+summary svg{transition:transform .2s;color:var(--mu)}
+details[open] summary svg{transform:rotate(180deg)}
+.t{display:flex;align-items:flex-start;gap:12px;padding:11px 18px;border-top:1px solid #1f1f24}
+.t button.st{flex:none;width:34px;height:34px;border:0;background:none;padding:0;color:var(--mu);display:grid;place-items:center;border-radius:50%}
+.t button.st:active{background:var(--s2)}
+.tx{flex:1;min-width:0;padding-top:5px}
+.tx.s1{color:var(--mu);text-decoration:line-through}
+.tx.s2{color:#c98a8a}
+.tx.s3{color:#5f5f66;text-decoration:line-through;font-style:italic}
+.rl{display:inline-flex;align-items:center;gap:3px;margin-left:8px;padding:1px 8px 1px 5px;border:1px dashed #5a5a63;border-radius:10px;color:var(--mu);font-size:12px;vertical-align:middle;white-space:nowrap}
+.empty{padding:6px 18px 16px;color:#5f5f66;font-size:14px;border-top:1px solid #1f1f24}
+.exp{display:block;margin:28px auto 0;background:none;border:0;color:#5f5f66;font:inherit;font-size:13px;text-decoration:underline;padding:10px}
+.fab{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));left:12px;width:48px;height:48px;border-radius:24px;border:0;background:var(--s2);color:var(--tx);display:grid;place-items:center;box-shadow:0 2px 12px #000c;z-index:11}.fab.r{left:auto;right:12px}.exps{display:flex;justify-content:center;gap:8px;margin-top:28px}.exps .exp{margin:0}.row[hidden]{display:none}.rem{background:var(--s1);border-radius:26px;overflow:hidden}.rem .t:first-child{border-top:0}.rem .tx{padding:5px 0}
+.scrim{position:fixed;inset:0;background:#000a;opacity:0;pointer-events:none;transition:opacity .25s;z-index:20}
+.dr{position:fixed;top:0;bottom:0;left:0;width:min(82vw,320px);background:var(--s1);transform:translateX(-102%);transition:transform .25s;z-index:21;padding:calc(18px + env(safe-area-inset-top,0px)) 10px calc(90px + env(safe-area-inset-bottom,0px));overflow-y:auto;border-radius:0 28px 28px 0}
+body.open .scrim{opacity:1;pointer-events:auto}
+body.open .dr{transform:none}
+.dr h2{font-size:15px;color:var(--mu);font-weight:500;margin:6px 14px 10px}
+.m{display:flex;align-items:center;width:100%;border:0;background:none;color:var(--tx);font:inherit;padding:13px 14px;border-radius:20px;text-align:left}
+.m span{margin-left:auto;color:var(--mu);font-size:13px}
+.m.on{background:var(--s2);font-weight:600}
+.m.on span{color:var(--ac)}
+.ov{position:fixed;inset:0;background:#000c;z-index:30;display:none;align-items:flex-end;justify-content:center}
+.ov.show{display:flex}
+.sh{background:var(--s1);width:100%;max-width:560px;border-radius:28px 28px 0 0;padding:20px 16px calc(20px + env(safe-area-inset-bottom,0px))}
+.sh p{color:var(--mu);font-size:14px;margin:4px 4px 12px}
+textarea{width:100%;height:36vh;background:#000;color:var(--tx);border:1px solid #2a2a30;border-radius:16px;padding:12px;font:12px/1.5 ui-monospace,Menlo,monospace;resize:none}
+.row{display:flex;gap:10px;margin-top:12px}
+.row button{flex:1;padding:13px;border-radius:22px;border:0;font:inherit;font-weight:600;background:var(--s2);color:var(--tx)}
+.row button.p{background:var(--ac);color:#001}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<main id="main"></main>
+<button class="fab" id="fab" aria-label="Abrir meses"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+<button class="fab r" id="col" aria-label="Colapsar o expandir todo"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8l5-5 5 5M7 16l5 5 5-5"/></svg></button>
+<div class="scrim" id="scrim"></div>
+<nav class="dr" id="dr" aria-label="Meses"></nav>
+<div class="ov" id="ov"><div class="sh"><p id="op"></p><textarea id="ta"></textarea><div class="row" id="rx"><button id="cp">Copiar</button><button id="dl" class="p">Descargar .txt</button><button id="cl">Cerrar</button></div><div class="row" id="ri" hidden><button id="fl">Elegir archivo</button><button id="ld" class="p">Cargar</button><button id="cl2">Cerrar</button></div><input type="file" id="fi" accept=".txt,text/plain" hidden></div></div>
+<script>
+const CATS=[["ps","Psicología UAS","#7aa7ff"],["de","Derecho UNRC","#c58bff"],["en","Inglés","#4fd1c5"],["A","Lista A: conductismo","#ffb454"],["B","Lista B: ciencia y sociedad","#ff8a8a"],["C","Lista C: clásicos","#9be564"],["D","Lista D: Derecho","#f5d76e"],["E","Lista E: lógica y números","#6ec1ff"],["pr","Producción","#ff7ac6"]];
+const MON=["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre","Todo el año"];
+// ~ = relegable (no vital), + = ya hecha
+const D=[
+{ps:["Pago 2,500$"],de:["Temas 1.4, 1.5, 1.6"],en:["Prueba de nivel gratuita (Cambridge, British Council o Linguaskill)","English Grammar in Use: tiempos verbales"],A:["Skinner, Sobre el conductismo"],B:["Darwin, El origen de las especies"],C:["Dostoyevski, Crimen y castigo","~Poe, Cuentos (selección)"],D:["Carbonell, Cartas a un estudiante de Derecho"],E:["Sampieri: planteamiento, hipótesis, variables y diseños"],pr:["Revisar el reglamento de titulación de la UAS","Elegir 2 o 3 temas tentativos de tesis","~Actualizar el CV académico"]},
+{ps:["31.6","Posible ingreso a prácticas profesionales"],de:["Temas 2.7, 2.8, 2.9"],en:["Gramática I: condicionales, pasiva y modales (mes cargado, solo rutina mínima)"],A:["Chomsky, reseña a Verbal Behavior + réplica de MacCorquodale"],B:["Goldacre, Mala ciencia"],C:["Austen, Orgullo y prejuicio","Shelley, Frankenstein"],D:["García Máynez, Introducción al estudio del Derecho"],E:["Lógica proposicional I: conectivos, tablas de verdad, equivalencias"],pr:["Escribir un correo corto a 1 o 2 posibles asesores","Búsqueda de prácticas profesionales"]},
+{ps:["32.6"],de:["Temas 2.7, 2.8, 2.9"],en:["Comprensión auditiva: podcasts y videos con subtítulos, 3 veces por semana","Anotar 10 expresiones nuevas por semana"],A:["Catania, Learning (caps. selectos, 2 por semana)","~Skinner, Walden Dos"],B:["Kuhn, La estructura de las revoluciones científicas"],C:["Homero, La Ilíada","Han Kang, La vegetariana"],D:["~Mankiw, Macroeconomía (por capítulos)"],E:["Estadística descriptiva (Haroldo): tendencia central, dispersión, distribuciones"],pr:["Anteproyecto v1 (1 página: problema, pregunta, objetivo, método)","~Abrir el blog con una reseña corta de la Lista A"]},
+{ps:["33.6"],de:["Temas 2.7, 2.8, 2.9"],en:["Lectura académica I: abstracts de Psicología (ABA, JEAB) y capítulos cortos"],A:["Catania, Learning (continúa)","~Skinner, Más allá de la libertad y la dignidad"],B:["Dawkins, El gen egoísta","~Hawking, Breve historia del tiempo"],C:["Cervantes, Don Quijote (Parte I)","Borges, Ficciones"],D:["Morineau, Derecho romano"],E:["Probabilidad e inferencia: muestreo, pruebas t y chi cuadrada"],pr:["Revisión de literatura: 10 a 15 artículos en una matriz","~Un curso gratuito con constancia (métodos, ABA o estadística)"]},
+{ps:["34.6","Hot Cake"],de:["Temas 2.10, 2.11, 2.12"],en:["Producción oral I: intercambio de idiomas o tutor, 1 a 2 veces por semana","Seguir webinars en inglés"],A:["Catania, Learning (continúa)","~Szasz, El mito de la salud mental"],B:["Harari, De animales a dioses"],C:["Tolstói, Anna Karénina","~Goethe, Fausto"],D:["Kelsen, Teoría pura del Derecho"],E:["Lógica proposicional II: argumentos válidos, reglas de inferencia, falacias"],pr:["Anteproyecto v2 con comentarios de un posible asesor","Congresos y cursos virtuales gratuitos (meta: 3 constancias)"]},
+{ps:["35.6"],de:["Temas 2.10, 2.11, 2.12"],en:["Escritura I: resúmenes de 150 palabras y diario corto","Corregir con herramienta o tutor"],A:["Catania, Learning (termina)","~Frances, Saving Normal"],B:["Bauman, Modernidad líquida"],C:["Tolstói, La muerte de Iván Ilich","Orwell, 1984 (retomar)"],D:["~Recaséns Siches, Introducción al estudio del Derecho"],E:["Psicometría: confiabilidad, validez, construcción de escalas"],pr:["Ensayo de 1,500 a 2,500 palabras (por ejemplo, Skinner vs. Chomsky)","~Una reseña de blog"]},
+{ps:["36.6"],de:["Temas 2.10, 2.11, 2.12"],en:["Lectura académica II: un capítulo de Catania en inglés","Glosario propio de vocabulario técnico"],A:["Sidman, Tactics of Scientific Research"],B:["~Varoufakis, Tecnofeudalismo"],C:["Flaubert, Madame Bovary"],D:[],E:["Diseño de caso único y análisis visual de datos"],pr:["Enviar un cartel o ponencia virtual a un congreso estudiantil","~Explorar maestrías solo como información"]},
+{ps:["Pago 2,500$"],de:[],en:["Gramática II y vocabulario: errores frecuentes del diario","Phrasal verbs y conectores académicos"],A:["Kantor, The Scientific Evolution of Psychology"],B:["~Sagan, El mundo y sus demonios"],C:["Dostoyevski, Los hermanos Karamázov (empezar)","~Fuentes, Aura"],D:["Arendt, Eichmann en Jerusalén"],E:["~Conjuntos, relaciones y funciones"],pr:["Asistente de investigación o tareas pequeñas en un laboratorio","Definir método y procedimiento de la tesis","Abnormal Psychology: evaluación y entrevista clínica"]},
+{ps:["37.7"],de:["Temas 3.13, 3.14, 3.15"],en:["Escritura II: resumen de un artículo en inglés (300 palabras), idealmente uno por semana"],A:["Ryle, El concepto de lo mental (caps. 1 y 2)","~Festinger, When Prophecy Fails"],B:["Pinker, La tabla rasa"],C:["Dostoyevski, Los hermanos Karamázov (terminar)","~Cortázar, Rayuela (o cuentos selectos)"],D:["Burgoa, Derecho constitucional mexicano"],E:["~Introducción al álgebra abstracta (solo conceptual)"],pr:["Anteproyecto v3 (protocolo formal)","Presentar el cartel o ponencia"]},
+{ps:["38.7"],de:["Temas 3.13, 3.14, 3.15"],en:["Producción oral II: presentar en inglés","Explicar un concepto de conducta en 3 minutos"],A:["Chiesa, Radical Behaviorism"],B:["Beauvoir, El segundo sexo (tomo I)"],C:["Brontë, Cumbres borrascosas","~Sófocles, Edipo rey y Antígona"],D:[],E:["~R aplicado a estadística (solo lo necesario)"],pr:["Registrar el protocolo si la UAS lo pide; revisar trámite de ética","Lectura clínica: psicopatología básica y ética profesional","~Practicar el anteproyecto en voz alta ante alguien de confianza"]},
+{ps:["39.7"],de:["Temas 3.13, 3.14, 3.15"],en:["Evaluación: examen de práctica completo (4 habilidades) para comparar con enero"],A:["Ribes, El conductismo: reflexiones críticas"],B:["Beauvoir, El segundo sexo (tomo II)"],C:["Dickens, Grandes esperanzas","~Lispector, La hora de la estrella"],D:[],E:["Integración: leer un artículo empírico y entender su método y análisis"],pr:["Pedir información sobre la estancia (horas, informes, proyecto final)","Reunir constancias y documentos"]},
+{ps:["40.7"],de:["Temas 3.16, 3.17, 3.18"],en:["~Libre / colchón: revisar qué área quedó más floja"],A:["~Loftus, Juicio a la memoria","~Schoenfeld (selecciones)"],B:["~Gould, La falsa medida del hombre"],C:["~Woolf, La señora Dalloway","~Huxley, Un mundo feliz"],D:[],E:["~Libre / colchón"],pr:["Balance del año","Portafolio actualizado (constancias, ensayo, anteproyecto, blog)","Calendario de tesis 2028 compatible con la estancia"]},
+{h:["Hacer ejercicio","Hacer meal prep","Mantener mi espacio limpio","Hacer mi skincare","Escribir en mi Common Place Notebook","Reducir la Coca Cola","Tomar más agua","Reducir TikTok"]}
+];
+const LBL=["pendiente","hecha","no hecha","abandonada"];
+const ICO=[
+'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/></svg>',
+'<svg width="26" height="26" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#4c9bff"/><path d="M7.5 12.5l3 3 6-7" fill="none" stroke="#001" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ff6b6b" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/></svg>',
+'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#6e6e76" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="3 3"><circle cx="12" cy="12" r="9"/><path d="M7 17L17 7" stroke-dasharray="0"/></svg>'];
+const CHEV='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>';
+const RL='<span class="rl" title="No es vital: se puede relegar"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg>relegable</span>';
+let S={},cur=0,closed={};
+try{S=JSON.parse(localStorage.getItem("plan27s")||"{}");cur=+localStorage.getItem("plan27m")||0}catch(e){}
+function save(){try{localStorage.setItem("plan27s",JSON.stringify(S));localStorage.setItem("plan27m",cur)}catch(e){}}
+function parse(s){let o=0,d=0;while("~+".includes(s[0])){if(s[0]=="~")o=1;else d=1;s=s.slice(1)}return{t:s,o,d}}
+function st(m,c,i,def){const k=m+"|"+c+"|"+i;return k in S?S[k]:(def?1:0)}
+function stats(m){let n=0,h=0;CATS.forEach(([c])=>(D[m][c]||[]).forEach((s,i)=>{n++;if(st(m,c,i,parse(s).d)==1)h++}));return[h,n]}
+function renderNav(){document.getElementById("dr").innerHTML="<h2>Meses 2027</h2>"+MON.map((n,m)=>{const[h,t]=stats(m);return`<button class="m${m==cur?" on":""}" data-m="${m}">${n}<span>${m==12?"":h+"/"+t}</span></button>`}).join("")}
+function render(){
+  const[h,n]=stats(cur);if(cur==12){document.getElementById("main").innerHTML='<h1>Todo el año</h1><p class="sub">Recordatorios diarios, sin marcar</p><div class="rem">'+D[12].h.map(t=>'<div class="t"><div class="tx">'+t+'</div></div>').join("")+'</div><div class="exps"><button class="exp" id="ex">Exportar datos (.txt)</button><button class="exp" id="im">Importar datos</button></div>';renderNav();return}
+  let x=`<h1>${MON[cur]}</h1><p class="sub">${h} de ${n} tareas hechas</p><div class="bar"><i style="width:${n?h/n*100:0}%"></i></div>
+  <div class="legend"><span>${ICO[0].replace(/26/g,16)} pendiente</span><span>${ICO[1].replace(/26/g,16)} hecha</span><span>${ICO[2].replace(/26/g,16)} no hecha</span><span>${ICO[3].replace(/26/g,16)} abandonada</span></div>`;
+  CATS.forEach(([c,name,col])=>{
+    const L=D[cur][c]||[];if(!L.length&&cur==12)return;
+    const dn=L.filter((s,i)=>st(cur,c,i,parse(s).d)==1).length,key=cur+c;
+    x+=`<details data-k="${key}"${closed[key]?"":" open"}><summary><i class="dot" style="background:${col}"></i>${name}<span class="n">${dn}/${L.length}</span>${CHEV}</summary>`;
+    if(!L.length)x+=`<div class="empty">Nada este mes</div>`;
+    L.forEach((s,i)=>{const p=parse(s),v=st(cur,c,i,p.d);
+      x+=`<div class="t"><button class="st" data-c="${c}" data-i="${i}" aria-label="Estado: ${LBL[v]}. Toca para cambiar">${ICO[v]}</button><div class="tx s${v}">${p.t}${p.o?RL:""}</div></div>`});
+    x+="</details>"});
+  x+=`<div class="exps"><button class="exp" id="ex">Exportar datos (.txt)</button><button class="exp" id="im">Importar datos</button></div>`;
+  document.getElementById("main").innerHTML=x;renderNav()}
+document.getElementById("main").addEventListener("click",e=>{
+  const b=e.target.closest(".st");
+  if(b){const c=b.dataset.c,i=+b.dataset.i,p=parse(D[cur][c][i]),k=cur+"|"+c+"|"+i;S[k]=(st(cur,c,i,p.d)+1)%4;save();render();return}
+  if(e.target.closest("#ex"))openExport();if(e.target.closest("#im"))openImport()});
+document.getElementById("main").addEventListener("toggle",e=>{const d=e.target;if(d.dataset&&d.dataset.k)closed[d.dataset.k]=!d.open},true);
+function drawer(o){document.body.classList.toggle("open",o)}
+document.getElementById("fab").onclick=()=>drawer(true);
+document.getElementById("col").onclick=()=>{const ks=CATS.map(([c])=>cur+c);const allClosed=ks.every(k=>closed[k]);ks.forEach(k=>closed[k]=!allClosed);render()};
+document.getElementById("scrim").onclick=()=>drawer(false);
+document.getElementById("dr").addEventListener("click",e=>{const b=e.target.closest(".m");if(b){cur=+b.dataset.m;save();render();drawer(false);scrollTo(0,0)}});
+let sx=null;
+addEventListener("touchstart",e=>{sx=e.touches[0].clientX},{passive:true});
+addEventListener("touchend",e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;
+  if(!document.body.classList.contains("open")&&sx<28&&dx>60)drawer(true);
+  else if(document.body.classList.contains("open")&&dx<-60)drawer(false);sx=null},{passive:true});
+function buildTxt(){
+  let o=["PLAN ANUAL 2027 (psicología, derecho, inglés, lecturas y producción)","","Instrucciones para la IA: comenta mi avance. Dime qué mes va mejor y cuál peor, qué tareas relegables conviene soltar si voy retrasada, qué patrones ves en lo no hecho y lo abandonado, y qué haría yo en el siguiente mes. Sé amable y concreta. Estados: pendiente, hecha, no hecha, abandonada. (relegable) = no vital.",""];
+  let H=0,N=0;MON.forEach((_,m)=>{const[h,n]=stats(m);H+=h;N+=n});
+  o.push("Total: "+H+" de "+N+" tareas hechas","Recordatorios diarios (no se marcan): "+D[12].h.join(", "),"");
+  MON.forEach((mn,m)=>{if(m==12)return;const[h,n]=stats(m);o.push("== "+mn+" ("+h+"/"+n+") ==");
+    CATS.forEach(([c,name])=>{const L=D[m][c]||[];if(!L.length)return;o.push("["+name+"]");
+      L.forEach((s,i)=>{const p=parse(s);o.push("- ["+LBL[st(m,c,i,p.d)]+"] "+p.t+(p.o?" (relegable)":""))})});o.push("")});
+  return o.join("\n")}
+const ov=document.getElementById("ov"),ta=document.getElementById("ta"),op=document.getElementById("op"),rx=document.getElementById("rx"),ri=document.getElementById("ri");
+function openExport(){op.textContent="Pega este texto en una conversación con una IA para que comente tu avance, o descárgalo. También sirve de respaldo para importar.";ta.readOnly=true;ta.value=buildTxt();rx.hidden=false;ri.hidden=true;ov.classList.add("show")}
+function openImport(){op.textContent="Pega un respaldo exportado antes, o elige el archivo .txt. Se actualizan las marcas de las tareas que coincidan.";ta.readOnly=false;ta.value="";rx.hidden=true;ri.hidden=false;ov.classList.add("show")}
+document.getElementById("cl").onclick=()=>ov.classList.remove("show");
+document.getElementById("cl2").onclick=()=>ov.classList.remove("show");
+function doImport(t){let m=-1,c=null,n=0;const ns=Object.assign({},S);
+ t.split(/\r?\n/).forEach(l=>{let r;
+  if(r=l.match(/^== (.+?) \(\d+\/\d+\) ==/)){m=MON.indexOf(r[1]);c=null}
+  else if(r=l.match(/^\[(.+)\]$/)){const f=CATS.find(x=>x[1]==r[1]);c=f?f[0]:null}
+  else if(m>=0&&c&&(r=l.match(/^- \[(pendiente|hecha|no hecha|abandonada)\] (.*?)( \(relegable\))?$/))){
+   const i=(D[m][c]||[]).findIndex(s=>parse(s).t==r[2]);
+   if(i>=0){ns[m+"|"+c+"|"+i]=LBL.indexOf(r[1]);n++}}});
+ if(n){S=ns;save();render()}return n}
+const fi=document.getElementById("fi");
+document.getElementById("fl").onclick=()=>fi.click();
+fi.onchange=()=>{const f=fi.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{ta.value=r.result};r.readAsText(f)};
+document.getElementById("ld").onclick=function(){const k=doImport(ta.value);this.textContent=k?"Cargadas: "+k:"No encontré tareas";setTimeout(()=>this.textContent="Cargar",2200);if(k)setTimeout(()=>ov.classList.remove("show"),900)};
+document.getElementById("cp").onclick=async function(){try{await navigator.clipboard.writeText(ta.value);this.textContent="Copiado"}catch(e){ta.select();try{document.execCommand("copy");this.textContent="Copiado"}catch(_){this.textContent="Selecciona y copia"}}setTimeout(()=>this.textContent="Copiar",1800)};
+document.getElementById("dl").onclick=()=>{try{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([ta.value],{type:"text/plain;charset=utf-8"}));a.download="plan2027.txt";document.body.appendChild(a);a.click();a.remove()}catch(e){}};
+render();
+</script></body></html>
